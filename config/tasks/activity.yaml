@@ -1,0 +1,149 @@
+
+
+
+
+
+tasks:
+
+  - id: daily_plenty_between
+    name: 丰饶之间
+    max_attempts: 1
+    max_duration: 180
+    on_fail: skip
+
+    guards:
+
+      forbid_paid_currency: true
+      stamina_min: 0
+
+    steps:
+      - id: open_plenty
+        target: main_city
+        action: tap
+        element: {name: label, text_contains: 丰饶之间}
+        expect: plenty_between
+        timeout: 10
+
+      - id: read_remaining
+        target: plenty_between
+        action: read
+        element: {name: num_block, near_text: 剩余次数}
+        save_as: plenty_runs
+        timeout: 6
+        note: "剩余次数为 0 → 直接结束（页面上显示 剩余次数 N次）"
+
+
+      - id: finish_by_super
+        target: plenty_between
+        when: {supermode: true}
+        action: tap
+        element: {name: btn_primary, text_contains: 一键完成}
+        expect: [plenty_result, plenty_between]
+        timeout: 15
+        note: 有超影时右上角显示「超影免费扫荡」，一键完成不扣金币。
+
+
+      - id: challenge_manually
+        target: plenty_between
+        when: {supermode: false}
+        action: tap
+        element: {name: btn_primary, text_contains: 挑战}
+        expect: [battle_loading, battle_hud]
+        timeout: 20
+        forbidden_elements:
+          - {text_contains: 一键完成}
+        note: >
+          用户明确：没有超影时「一键完成」需要消耗金币，
+          正确做法是点「挑战」进去把战斗打完（战斗内有自动战斗，开一下即可）。
+
+
+      - id: enable_auto
+        target: battle_hud
+        action: tap
+        element: {name: btn_auto, coord: [45, 50]}
+        expect: [battle_auto_on, battle_result]
+        timeout: 12
+        optional: true
+        note: >
+          自动战斗开关在**左上角最左侧**（星星图标 + 「自动」二字），与血条同一行，逻辑坐标 (45,50)。
+          开启成功的判据（三重，任一成立即可）：① 屏幕中上方出现「自动战斗中 / 攻击力提升10%」文案；
+          ② 右下角技能圆钮全部消失；③ 「自动」按钮图标开始旋转。
+          **不要再写手动连招**：固定坐标连点普攻/技能没有走位与替身，战力不压制时必输。
+
+      - id: finish_battle
+        target: battle_auto_on
+        action: wait_for
+        element: {name: label_win, text_contains: 胜利}
+        expect: battle_result
+        timeout: 120
+        optional: true
+        note: 自动战斗最长约 90 秒；结算页出现「胜利」或失败提示即结束。
+
+
+
+
+
+  - id: daily_squad_raid
+    name: 小队突袭
+    max_attempts: 1
+    max_duration: 300
+    on_fail: skip
+
+    guards:
+      forbid_paid_currency: true
+
+    steps:
+      - id: open_squad
+        target: main_city
+        action: tap
+        element: {name: label, text_contains: 小队突袭}
+        expect: squad_raid
+        timeout: 10
+
+
+      - id: dismiss_gold_x4
+        target: [squad_x4_popup]
+        action: tap
+        element: {name: btn_close}
+        expect: squad_raid
+        timeout: 8
+        optional: true
+        forbidden_elements:
+          - {text_contains: 翻4倍}
+          - {text_contains: 使用金币}
+        note: 用户明确：这个活动不参加，**不勾选**直接关掉即可。
+
+      - id: first_challenge
+        target: squad_raid
+        action: tap
+        element: {name: btn_primary, text_contains: 挑战}
+        expect: [battle_loading, battle_hud]
+        timeout: 20
+
+      - id: first_battle
+        target: [battle_hud, battle_result]
+        action: tap
+        element: {name: btn_primary, text_contains: 确定}
+        expect: squad_raid
+        timeout: 90
+        optional: true
+
+
+      - id: second_by_super
+        target: squad_raid
+        when: {supermode: true}
+        action: tap
+        element: {name: btn_primary, text_contains: 扫荡}
+        expect: [squad_result, squad_raid]
+        timeout: 20
+        optional: true
+
+      - id: second_by_normal
+        target: squad_raid
+        when: {supermode: false}
+        action: tap
+        element: {name: btn_primary, text_contains: 挑战}
+        expect: [battle_loading, battle_hud]
+        timeout: 20
+        optional: true
+        note: 用户明确：无超影时第二次和第一次流程完全一样，没有扫荡捷径。

@@ -1,0 +1,191 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tasks:
+  - id: daily_sweep_elite
+    name: 精英副本扫荡
+    max_attempts: 1
+    max_duration: 300
+    on_fail: skip
+
+
+    guards:
+      sweepable_stages_min: 1
+      stamina_min: 12
+      forbid_paid_currency: true
+
+    steps:
+      - id: open_adventure
+        target: main_city
+        action: tap
+        element: {name: btn_primary, text_contains: 冒险}
+        expect: adventure_page
+        timeout: 10
+
+      - id: switch_elite_tab
+        target: adventure_page
+        action: tap
+        element: {name: tab, text_contains: 精英}
+        expect: elite_stage_list
+        timeout: 10
+
+      - id: open_sweep
+        target: elite_stage_list
+        action: tap
+        element: {name: btn_secondary, text_contains: 便捷扫荡}
+        expect: sweep_dialog
+        timeout: 10
+
+      - id: read_stage_availability
+        target: sweep_dialog
+        action: read_list
+        element: {name: list_item}
+        save_as: stage_runs
+        timeout: 8
+        note: >
+          剩余次数为 0 的副本不要勾（会弹「扫荡次数剩余不足」，白跑）。
+          若全部为 0 → 直接结束任务并记日志「今日次数已用完」。
+
+      - id: select_all
+        target: sweep_dialog
+        action: ensure_toggle
+        element: {name: toggle, text_contains: 一键全选}
+        desired: true
+        expect: sweep_dialog
+        timeout: 6
+        verify: {checked_cells_gte: 1}
+
+      - id: confirm_sweep
+        target: sweep_dialog
+        action: tap
+        element: {name: btn_primary, text_contains: 扫荡}
+
+        expect: [sweep_confirm, settle_page, stamina_short]
+        timeout: 12
+
+      - id: handle_full_star
+        target: sweep_confirm
+        action: tap
+        element: {name: btn_primary, text_contains: 继续扫荡}
+        expect: settle_page
+        timeout: 15
+        optional: true
+        note: 实测同一账号也不稳定出现（见文件头第 2 条），必须按可选处理。
+
+      - id: handle_stamina_short
+        target: stamina_short
+        action: tap
+        element: {name: btn_close}
+        expect: [sweep_dialog, elite_stage_list]
+        timeout: 10
+        optional: true
+        forbidden_elements:
+          - {text_contains: 购买体力}
+        note: >
+          关闭后直接回到弹层，**没有"扫荡结束"弹窗**（与正常流程不同）。
+          已扫副本次数已扣、未扫的仍勾选。→ 结束本任务，不许自动买体力/点券补体力。
+
+
+      - id: battle_fallback_auto
+        target: battle_hud
+        action: tap
+        element: {name: btn_auto, coord: [45, 50]}
+        expect: [battle_auto_on, battle_result]
+        timeout: 12
+        optional: true
+        note: >
+          自动战斗开关在左上角最左侧（星星图标 + 「自动」二字），逻辑坐标 (45,50)。
+          成功判据：屏幕中上方出现「自动战斗中 / 攻击力提升10%」，或右下技能钮全部消失。
+          仅作兜底；秘境探险等**无自动战斗**的副本不走这条（见 tasks/mijing.yaml）。
+
+      - id: speed_up
+        target: settle_page
+        action: repeat_tap
+        element: {name: panel}
+        times: 8
+        interval: 0.5
+        expect: sweep_finish
+        timeout: 45
+
+      - id: acknowledge
+        target: sweep_finish
+        action: tap
+        element: {name: btn_primary, text_contains: 确定}
+        expect: [sweep_dialog, elite_stage_list]
+        timeout: 10
+        optional: true
+
+      - id: close_dialog
+        target: [sweep_dialog, elite_stage_list]
+        action: tap
+        element: {name: btn_close}
+        expect: elite_stage_list
+        timeout: 8
+
+      - id: back_to_city
+        target: elite_stage_list
+        action: tap
+        element: {name: btn_secondary, text_contains: 返回}
+        expect: main_city
+        timeout: 10
+
+
+
+
+
+
+
+
+
+
+  - id: daily_open_panel
+    name: 打开每日任务面板（其它任务的统一入口）
+    max_attempts: 2
+    max_duration: 60
+    on_fail: stop
+    steps:
+      - id: open_reward
+        target: main_city
+        action: tap
+        element: {name: icon, text_contains: 奖励, coord: [1203, 344]}
+        expect: daily_task_page
+        timeout: 10
+      - id: tab_daily
+        target: daily_task_page
+        action: tap
+        element: {name: tab, text_contains: 每日任务, coord: [101, 190]}
+        expect: daily_task_page
+        timeout: 8
+      - id: read_cards
+        target: daily_task_page
+        action: read_cards
+        element: {name: task_card}
+        save_as: today_cards
+        timeout: 10
+        note: >
+          实测今日 14 张卡、可横向滑动（不是固定 5 张）。读完再决定做哪几项；
+          完成一项后它会从列表消失、后面的补进来 —— 所以每做完一项都要重新截图。

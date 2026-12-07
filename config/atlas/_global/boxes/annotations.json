@@ -1,0 +1,90 @@
+{
+  "10_unclaimed": {
+    "panel": "v3_norm_unclaimed_panel.png",
+    "center": [
+      512,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  },
+  "40_unclaimed": {
+    "panel": "v3_norm_unclaimed_panel.png",
+    "center": [
+      731,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  },
+  "80_unclaimed": {
+    "panel": "v3_norm_unclaimed_panel.png",
+    "center": [
+      1043,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  },
+  "100_unclaimed": {
+    "panel": "v3_norm_unclaimed_panel.png",
+    "center": [
+      1209,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  },
+  "10_claimed": {
+    "panel": "v4_stable.png",
+    "center": [
+      512,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  },
+  "40_claimed": {
+    "panel": "v4_stable.png",
+    "center": [
+      731,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  },
+  "80_claimed": {
+    "panel": "v4_stable.png",
+    "center": [
+      1043,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  },
+  "100_claimed": {
+    "panel": "v4_stable.png",
+    "center": [
+      1209,
+      569
+    ],
+    "size": [
+      96,
+      96
+    ]
+  }
+}

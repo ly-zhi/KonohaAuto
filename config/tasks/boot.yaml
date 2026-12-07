@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+tasks:
+  - id: boot_login
+    name: 启动与登录
+    max_attempts: 2
+    max_duration: 90
+    on_fail: stop
+    steps:
+      - id: agree_terms
+        target: login_title
+        action: tap
+        element: {name: checkbox, text_contains: 我已详细阅读并同意}
+        expect: login_title
+        timeout: 10
+        note: 未勾选时登录按钮不生效（今日实测）
+      - id: enter_server
+        target: login_title
+        action: tap
+        element: {name: btn_primary, text_contains: 开始游戏}
+        expect: [main_city, daily_popup]
+        timeout: 60
+        note: 区服选择页有「点击换区」但不要点，直接用当前区服
+
+  - id: boot_clear_popups
+    name: 首登弹窗清道夫
+    max_attempts: 1
+    max_duration: 180
+    on_fail: stop
+    guards:
+      forbid_paid_currency: true
+    steps:
+      - id: sweep
+        target: daily_popup
+        action: run_tool
+        tool: tools/popup_sweeper.py
+        args: ["run", "--max", "12"]
+        expect: main_city
+        timeout: 150
+        note: >
+          循环：截图 → 判主城（HSV 指纹，阈值 120）→ 找右上 X（三族颜色掩膜 + 对角线结构）
+          → 点击 → 存证到 data/popups/<date>/。
+          claim 模式（登录奖励等无 X 面板）：点底部居中主按钮，仅允许「领取/一键领取」。
+          wait 模式（重连）：等 12s，不做任何点击。

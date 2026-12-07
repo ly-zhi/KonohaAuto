@@ -1,0 +1,89 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tasks:
+  - id: daily_org_pray
+    name: 组织祈福（活跃度）
+    max_attempts: 1
+    max_duration: 120
+    on_fail: skip
+
+    guards:
+      forbid_paid_currency: true
+
+    steps:
+      - id: open_org
+        target: main_city
+        action: tap
+        element: {name: label, text_contains: 组织}
+        expect: org_home
+        timeout: 10
+
+      - id: open_org_play
+        target: org_home
+        action: tap
+        element: {name: tab, text_contains: 玩法}
+        expect: org_play
+        timeout: 10
+
+      - id: enter_pray
+        target: org_play
+        action: tap
+        element: {name: btn_primary, text_contains: 前往, card_title: 组织祈福}
+        expect: [org_pray_super, org_pray_normal]
+        timeout: 10
+
+
+      - id: pray_super
+        target: org_pray_super
+        action: tap
+        element: {name: btn_primary, text_contains: 超影免费}
+        expect: [org_pray_limit, org_pray_super]
+        timeout: 10
+        optional: true
+        note: 免费祈福不加消耗；若弹上限提示，走 handle_limit。
+
+
+      - id: pray_normal
+        target: org_pray_normal
+        action: tap
+        element: {name: btn_primary, text_contains: 焚香祈福}
+        expect: [org_pray_normal, org_pray_limit]
+        timeout: 10
+        optional: true
+        forbidden_elements:
+          - {text_contains: 纳贡祈福}
+          - {text_contains: 虔诚祈福}
+        note: >
+          用户明确：**没有超影就选 6000 的焚香祈福**；有超影则只出现一个「超影免费」按钮。
+          → 两种形态互斥，不存在"有超影还能选焚香"的情况。
+
+      - id: handle_limit
+        target: org_pray_limit
+        action: tap
+        element: {name: btn_primary, text_contains: 确定}
+        expect: [org_pray_super, org_play]
+        timeout: 10
+        optional: true
+        note: 今日次数已达上限 → 确认 → 记日志 → 结束，不要重试。
+
+      - id: back_out
+        target: [org_pray_super, org_pray_normal]
+        action: tap
+        element: {name: btn_secondary, text_contains: 返回}
+        expect: [org_territory, org_play]
+        timeout: 10

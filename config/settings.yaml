@@ -1,0 +1,36 @@
+
+
+
+adb_path: F:/leidian/LDPlayer14/adb.exe
+serial: emulator-5554
+logical_size: [1280, 720]
+device_actual: [1600, 900]
+game_package: com.tencent.KiHan
+
+
+capture:
+  mode: raw
+  fps: 1.2
+  max_frame_ms: 1500
+
+
+detector:
+  weights: models/detector.pt
+  imgsz: 640
+  conf: 0.25
+  device: cpu
+
+
+safety:
+  paywall_scenes: [paywall, recharge, recruit, shop_pay]
+  fatal_scenes: [verify_challenge, maintenance, update_notice]
+  max_failures: 5
+  max_runtime_min: 90
+  abort_on_currency_change: true
+
+
+paths:
+  data_raw: data/raw
+  data_annotated: data/annotated
+  hard_samples: data/hard_samples
+  models: models

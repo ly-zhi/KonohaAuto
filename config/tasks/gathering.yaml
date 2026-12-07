@@ -1,0 +1,78 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tasks:
+  - id: daily_gathering_super
+    name: 任务集会所（超影 9 席）
+    max_attempts: 1
+    max_duration: 300
+    on_fail: skip
+    guards:
+      forbid_paid_currency: true
+      free_refresh_max: 6
+    steps:
+      - id: enter
+        target: [main_city, daily_task_page]
+        action: tap
+        element: {name: label, text_contains: 任务集会所}
+        expect: gathering_hall
+        timeout: 12
+
+      - id: claim_expired
+        target: gathering_hall
+        action: tap
+        element: {name: btn_secondary, text_contains: 领取}
+        expect: gathering_hall
+        timeout: 10
+        optional: true
+        note: 只对「倒计时结束」的行有效；「接受」不算完成（每日任务只认倒计时走完）
+
+      - id: loop_pick
+        target: gathering_hall
+        action: loop_until
+        until: {slots_taken_gte: 9}
+        steps:
+          - read_rows
+          - pick_best
+          - tap_accept
+          - if_no_qualified:
+              tap_refresh: {text_contains: 刷新任务}
+        note: >
+          录屏节奏：刷新 → 挑 S → 接取 → 再刷新。可接取 9/9 → 5/9 用了 2 次刷新 + 4 次接取。
+          出现「35000 档罗生门」这类低品质任务时**不要凑数**，宁可少接也不降质。
+
+      - id: dispatch
+        target: gathering_pick
+        action: tap
+        element: {name: btn_primary, text_contains: 推荐小队}
+        expect: gathering_pick
+        timeout: 10
+        repeat: 9
+        note: 每个已接任务都要派忍者出发；推荐小队会自动补满羁绊双人
+
+      - id: go
+        target: gathering_pick
+        action: tap
+        element: {name: btn_primary, text_contains: 出发}
+        expect: gathering_hall
+        timeout: 10
+        repeat: 9

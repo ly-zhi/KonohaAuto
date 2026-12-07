@@ -11,7 +11,7 @@
 | Python | 3.11 及以上（建议 3.12 / 3.13） |
 | 模拟器 | 雷电 LDPlayer 等，**分辨率必须 1280×720** |
 | adb | 用模拟器自带的 `adb.exe`，路径写入 `config/settings.yaml` 的 `adb_path` |
-| 游戏 | 已登录，停在主城或可返回主城的页面 |
+| 游戏 | 已登录，停在主城或可返回主城的页面（只需点登录进入游戏后弹窗不用管直接启动脚本就行） |
 
 ## 二、安装
 
@@ -54,13 +54,25 @@ python tools/daily_runner.py --only "丰饶之间"
 python tools/task_hall.py --dry
 ```
 
+### 解释器探测顺序
+
+`run_daily.bat` 启动时按下列顺序查找，并在使用前执行 `import cv2, yaml, numpy` 验证依赖：
+
+1. `runtime\python.exe`（便携版）
+2. `.venv\Scripts\python.exe`
+3. `..\.venv\Scripts\python.exe`
+4. `..\..\.venv\Scripts\python.exe`（本仓库位于 `GitHub\KonohaAuto` 时命中的是这一级）
+5. PATH 中的 `python`
+
+全部不可用时不会静默闪退，而是打印三种修复办法后暂停。常见报错 `ModuleNotFoundError: No module named 'cv2'` 即说明 bat 找到了 python 但该环境没装依赖。
+
 ## 四、执行的 12 项
 
-分享 · 好友体力 · 完成一关修行之路 · 活动（体力 + 签到）· 精英副本扫荡 ·
-组织祈福 · 金币招财 · 忍者招募 · 小队突袭 · 丰饶之间 · 集会所 · 活跃宝箱
+分享 · 好友体力 · 活动（体力 + 签到）· 精英副本扫荡 · 组织祈福 · 金币招财 ·
+忍者招募 · 小队突袭 · 生存挑战 · 丰饶之间 · 集会所 · 活跃宝箱
 
 顺序在 `tools/daily_all.py` 的 `ORDER` 中定义，活跃宝箱固定最后。
-「生存挑战」自 2026-12-08 起暂时屏蔽（超影号下扫荡不生效，待重做后启用），任务函数仍保留。
+「完成一关修行之路」自 2026-12-08 起暂时屏蔽（ORDER 中该行已注释，恢复只需去掉注释），任务函数仍保留。
 
 ## 五、运行结构
 

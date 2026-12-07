@@ -1,0 +1,145 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+version: 1
+updated: 2026-11-27
+
+
+close_button:
+
+
+  search_region: [0.55, 0.00, 1.00, 0.40]
+
+
+  template: templates/ui/btn_close.png
+  template_conf: 0.78
+  scales: [0.7, 1.0, 1.4]
+
+
+
+
+
+  geometry:
+    masks:
+      - name: warm
+        h: [[0, 22], [168, 180]]
+        s: [140, 255]
+        v: [110, 255]
+      - name: bright
+        h: [[0, 180]]
+        s: [0, 80]
+        v: [165, 255]
+      - name: dark
+        h: [[0, 180]]
+        s: [0, 90]
+        v: [0, 70]
+    size_range: [16, 96]
+    aspect_range: [0.55, 1.8]
+    min_diag_fill: 0.50
+    max_hv_fill: 0.45
+    min_score: 0.05
+
+
+policy:
+  max_rounds: 12
+  settle_ms: 1500
+  recheck_ms: 900
+  confirm_rounds: 2
+  dump_dir: data/popups
+  on_unknown: stop
+  max_ineffective_taps: 2
+
+
+
+main_city_check:
+  method: hsv_fingerprint
+  refs: data/raw/_scenes
+  band: [60, 400]
+  max_distance: 120
+
+
+
+
+
+
+
+
+
+verified_sequence:
+  - {order: 1, name: 公告·临时更新说明, mode: close, x: 1060, y: 95,  note: 与下一页共用同一张纸}
+  - {order: 2, name: 公告·本周公告,     mode: close, x: 1060, y: 95,  note: 同一 X 位置，点一次只翻页}
+  - {order: 3, name: 登录奖励·7天,      mode: claim, x: 628,  y: 601, note: "无 X；领完自动关；第1/2天已领、第3天180金币"}
+  - {order: 4, name: 忍者回归广告,      mode: close, x: 1228, y: 40,  note: 正文「立即前往」通向商城，禁点}
+  - {order: 5, name: 主城,              mode: done,  note: 场景指纹 B，距离 48.7}
+
+close_modes:
+  close: {find: 右上角 X, forbid: 正文按钮}
+  claim: {find: 面板底部居中主按钮, allow_text: [领取, 一键领取], forbid_text: [购买, 充值, 使用金币]}
+  wait:  {wait_ms: 12000, forbid: 任何点击}
+
+
+
+
+known_popups:
+  - id: sign_in_daily
+    name: 每日签到
+    status: pending
+    detect: { title_contains: 签到 }
+    action: close
+    note: >
+      官方口径（2016 公测公告原文）：「当日首次登录自动弹出签到界面，点击领取即可获得。
+      不慎点击关闭，系统自动帮您领取至对应背包」——所以点 X 不会漏奖励。
+      若面板内有可点的「领取」按钮，claim_first 会先领再关，双保险。
+
+  - id: notice_update
+    name: 更新/维护公告
+    status: pending
+    detect: { title_contains: 公告 }
+    action: close
+
+  - id: activity_push
+    name: 限时活动推送（忍法帖/好运连连/直购礼包等）
+    status: pending
+    detect: { has_any_button: [立即前往, 购买, 特惠] }
+    action: close
+    note: 正文按钮一律不点，防误触付费页。
+
+  - id: version_reward
+    name: 版本/回归/新手礼包
+    status: pending
+    detect: { title_contains: 礼包 }
+    action: claim_then_close
+    claim_button_texts: [领取, 一键领取]
+    note: 只认「领取」二字；出现「购买/6元/30元/点券」则本弹窗降级为 close。
+
+  - id: reconnect
+    name: 与服务器断开连接
+    status: pending
+    detect: { title_contains: 重连 }
+    action: wait
+    wait_ms: 12000
+    note: 云/弱网时自动重连，**不要点任何按钮**，等它自己恢复（GitHub 实测口径 8~15s）。
+
+
+
+forbidden_texts:
+  - 购买
+  - 充值
+  - 确认勾选
+  - 立即支付
+  - 6元
+  - 30元
+  - 128元
+  - 648
+  - 使用金币
+  - 翻4倍

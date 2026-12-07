@@ -1,0 +1,182 @@
+
+
+
+
+
+tasks:
+
+  - id: daily_coin_fortune
+    name: 金币招财（只用免费次数）
+    max_attempts: 1
+    max_duration: 90
+    on_fail: skip
+    guards:
+      forbid_paid_currency: true
+    steps:
+      - id: enter
+        target: daily_task_page
+        action: tap
+        element: {name: btn_secondary, text_contains: 立刻前往, card_title: 金币招财}
+        expect: [coin_fortune]
+        timeout: 12
+        optional: true
+        note: 卡片找不到时退回主城图标进入（坐标待实测）
+      - id: free_draw
+        target: coin_fortune
+        action: tap
+        element: {name: btn_primary, text_contains: 免费}
+        expect: coin_fortune
+        timeout: 10
+        repeat: 2
+        forbidden_elements:
+          - {text_contains: 招完本轮}
+          - {text_contains: 使用金币}
+
+
+  - id: daily_recruit_free
+    name: 忍者招募（免费优先）
+    max_attempts: 1
+    max_duration: 120
+    on_fail: skip
+    guards:
+      forbid_paid_currency: true
+    steps:
+      - id: enter
+        target: [main_city, daily_task_page]
+        action: tap
+        element: {name: btn_primary, text_contains: 招募}
+        expect: recruit_page
+        timeout: 12
+      - id: free_adv
+        target: recruit_page
+        action: tap
+        element: {name: btn_primary, text_contains: 免费, tab: 高级招募}
+        expect: [recruit_result, recruit_page]
+        timeout: 12
+        optional: true
+        note: 高级招募有免费次数就直接抽（录屏 1:05–1:50 即此路径，结果页显示幻彩石赠送与幸运值 101/100）
+      - id: fallback_normal
+        target: recruit_page
+        action: tap
+        element: {name: btn_primary, text_contains: 免费, tab: 普通招募}
+        expect: [recruit_result, recruit_page]
+        timeout: 12
+        optional: true
+        note: 高招没有免费时走普通招募——普通招募「必定有次数」（用户口径）
+        forbidden_elements:
+          - {text_contains: 招募10次}
+          - {text_contains: 招募1次}
+      - id: close_result
+        target: recruit_result
+        action: tap
+        element: {name: btn_primary, text_contains: 确定}
+        expect: recruit_page
+        timeout: 10
+        optional: true
+
+
+
+
+  - id: daily_gathering
+    name: 任务集会所（领昨日 + 派今日）
+    max_attempts: 1
+    max_duration: 180
+    on_fail: skip
+    steps:
+      - id: enter
+        target: [main_city, daily_task_page]
+        action: tap
+        element: {name: label, text_contains: 任务集会所}
+        expect: gathering_hall
+        timeout: 12
+      - id: claim_done
+        target: gathering_hall
+        action: tap
+        element: {name: btn_secondary, text_contains: 领取}
+        expect: gathering_hall
+        timeout: 10
+        optional: true
+        note: 行右侧「领取」只对已完成（倒计时结束）的任务有效；无已完成时不出现
+      - id: dispatch
+        target: gathering_hall
+        action: tap
+        element: {name: btn_secondary, text_contains: 接取}
+        expect: gathering_pick
+        timeout: 10
+        repeat: 3
+        note: 3 行分别是 12h / 6h / 3h；优先短的
+      - id: pick_team
+        target: gathering_pick
+        action: tap
+        element: {name: btn_primary, text_contains: 推荐小队}
+        expect: gathering_pick
+        timeout: 10
+      - id: go
+        target: gathering_pick
+        action: tap
+        element: {name: btn_primary, text_contains: 出发}
+        expect: gathering_hall
+        timeout: 10
+
+
+
+  - id: daily_training_path
+    name: 修行之路补领
+    max_attempts: 1
+    max_duration: 60
+    on_fail: skip
+    steps:
+      - id: enter
+        target: [main_city, daily_task_page]
+        action: tap
+        element: {name: label, text_contains: 修行之路}
+        expect: [training_path, dialog_prompt]
+        timeout: 12
+      - id: confirm_claim
+        target: dialog_prompt
+        action: tap
+        element: {name: btn_primary, text_contains: 确定}
+        expect: training_path
+        timeout: 10
+        optional: true
+      - id: collect
+        target: training_path
+        action: tap
+        element: {name: btn_primary, text_contains: 领取}
+        expect: training_path
+        timeout: 10
+        optional: true
+
+
+  - id: daily_survival
+    name: 生存挑战（过第 3 关即停）
+    max_attempts: 1
+    max_duration: 300
+    on_fail: skip
+    steps:
+      - id: enter
+        target: [main_city, daily_task_page]
+        action: tap
+        element: {name: label, text_contains: 生存挑战}
+        expect: survival_map
+        timeout: 12
+      - id: fight
+        target: survival_map
+        action: tap
+        element: {name: btn_primary, text_contains: 挑战}
+        expect: [battle_hud, survival_map]
+        timeout: 30
+      - id: auto
+        target: battle_hud
+        action: tap
+        element: {name: btn_auto, coord: [45, 50]}
+        expect: [battle_auto_on, battle_result]
+        timeout: 12
+        optional: true
+      - id: stop_at_3
+        target: survival_map
+        action: check
+        element: {name: label, text_contains: 第3关}
+        expect: survival_map
+        timeout: 5
+        note: 通过第 3 关即满足「完成1关生存挑战 0/1」；不要一路往上打，浪费时间。

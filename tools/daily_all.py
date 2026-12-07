@@ -1142,10 +1142,11 @@ def task_jishi(d):
         return False
 
 ORDER=[
- ("分享",task_share),("好友体力",task_friend),("完成一关修行之路",task_training),("活动(体力+签到)",task_activity),
- ("精英副本扫荡",task_elite_sweep),("组织祈福",task_org),("金币招财",task_gold),
- ("忍者招募",task_recruit),("小队突袭",task_squad),
+ ("分享",task_share),("好友体力",task_friend),
 
+ ("活动(体力+签到)",task_activity),
+ ("精英副本扫荡",task_elite_sweep),("组织祈福",task_org),("金币招财",task_gold),
+ ("忍者招募",task_recruit),("小队突袭",task_squad),("生存挑战",task_survival),
  ("丰饶之间",task_plenty),("集会所",task_jishi),("活跃宝箱",task_active_chest),
 ]
 def main():

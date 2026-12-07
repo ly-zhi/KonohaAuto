@@ -1,0 +1,36 @@
+
+
+
+
+
+
+
+
+scenes:
+  main_city:
+    all_of:
+      - count: icon_currency
+        gte: 2
+    none_of:
+      - exists: list_item
+      - exists: panel
+      - exists: progress_bar
+
+  stage_list:
+    all_of:
+      - count: list_item
+        gte: 4
+    none_of:
+      - exists: panel
+
+  settle:
+    all_of:
+      - exists: panel
+      - count: progress_bar
+        gte: 2
+
+  dialog:
+    all_of:
+      - exists: panel
+    none_of:
+      - exists: progress_bar

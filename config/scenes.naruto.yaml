@@ -1,0 +1,220 @@
+
+
+
+
+
+
+
+
+
+
+scenes:
+
+
+
+
+
+
+
+  main_city:
+    ignore_regions:
+      - [0.38, 0.22, 0.78, 0.92]
+    all_of:
+      - exists: tab
+        count: 4
+        gte: 4
+    none_of:
+      - exists: dialog_error
+
+  loading:
+    all_of:
+      - exists: state_loading
+
+  dialog_error:
+    all_of:
+      - exists: dialog_error
+
+  verify_challenge:
+    all_of:
+      - exists: verify_challenge
+
+
+  adventure_page:
+    all_of:
+      - exists: title_bar
+        text_contains: 冒险
+      - count: list_item
+        gte: 2
+
+  elite_stage_list:
+    all_of:
+      - count: list_item
+        gte: 4
+      - exists: btn_close
+        text_contains: 扫荡
+      - exists: btn_primary
+        text_contains: 挑战
+
+
+
+
+  sweep_dialog:
+    all_of:
+      - exists: btn_close
+      - count: list_item
+        gte: 8
+      - exists: btn_primary
+        text_contains: 扫荡
+    any_of:
+      - exists: toggle
+        text_contains: 一键全选
+
+  sweep_confirm:
+    all_of:
+      - exists: panel
+      - exists: btn_primary
+        text_contains: 继续扫荡
+    none_of:
+      - count: list_item
+        gte: 8
+
+  settle_page:
+    all_of:
+      - exists: panel
+      - count: num_block
+        gte: 2
+    any_of:
+      - exists: list_item
+        text_contains: 获得
+      - exists: btn_primary
+        text_contains: 扫荡结束
+
+  sweep_finish:
+    all_of:
+      - exists: panel
+      - exists: btn_primary
+        text_contains: 确定
+    none_of:
+      - count: list_item
+        gte: 8
+
+  stamina_short:
+
+
+
+    all_of:
+      - exists: panel
+      - exists: btn_primary
+        text_contains: 购买体力
+    any_of:
+      - exists: title_bar
+        text_contains: 体力不足
+
+  sweep_exhausted:
+    all_of:
+      - exists: panel
+    any_of:
+      - exists: title_bar
+        text_contains: 次数
+      - exists: title_bar
+        text_contains: 已用完
+
+
+
+
+
+
+
+  org_pray_super:
+    all_of:
+      - exists: title_bar
+        text_contains: 组织祈福
+      - exists: btn_primary
+        text_contains: 超影免费
+    any_of:
+      - exists: num_block
+        near_text: 今日祈福
+
+  org_pray_normal:
+
+
+
+    all_of:
+      - exists: title_bar
+        text_contains: 组织祈福
+      - count: btn_primary
+        gte: 3
+        text_contains: 焚香祈福
+      - exists: btn_primary
+        text_contains: 纳贡祈福
+    none_of:
+      - exists: btn_primary
+        text_contains: 超影免费
+
+  org_pray_limit:
+
+
+    all_of:
+      - exists: panel
+      - exists: title_bar
+        text_contains: 提示
+      - exists: btn_primary
+        text_contains: 确定
+    any_of:
+      - exists: title_bar
+        text_contains: 次数已达上限
+
+  org_territory:
+
+    all_of:
+      - exists: btn_close
+    any_of:
+      - exists: label
+        text_contains: 天地战场
+      - exists: label
+        text_contains: 要塞争夺战
+
+  org_play:
+
+    all_of:
+      - exists: title_bar
+        text_contains: 组织
+      - count: btn_primary
+        text_contains: 前往
+        gte: 3
+
+
+  daily_task_page:
+    all_of:
+      - exists: title_bar
+        text_contains: 每日
+      - count: list_item
+        gte: 3
+
+
+
+  battle_hud:
+    all_of:
+      - exists: btn_auto
+      - exists: hp_bar
+    any_of:
+      - exists: timer_text
+      - exists: label
+        text_contains: 击败
+
+
+  battle_auto_on:
+    all_of:
+      - exists: label
+        text_contains: 自动战斗中
+    any_of:
+      - exists: label
+        text_contains: 攻击力提升
+
+
+  battle_result:
+    any_of:
+      - exists: label_big
+        text_contains: 胜利
+      - exists: label_big
+        text_contains: 失败

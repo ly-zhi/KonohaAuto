@@ -1,9 +1,16 @@
+# 本地环境与缓存
 __pycache__/
 *.pyc
 .venv/
-data/raw/
+*.zip
+
+# 运行日志与现场截图
 data/*.log
 data/*.json
+data/raw/**/*.png
+data/raw/**/*.jpg
+data/raw/**/*.jpeg
+
+# 保留占位目录：首次运行需 data/raw/_live 存在
 !data/raw/_live/.gitkeep
 !data/raw/_fail/.gitkeep
-*.zip

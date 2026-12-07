@@ -1,0 +1,22 @@
+{
+  "female": "女忍",
+  "kage": "影级任务",
+  "puppet": "傀儡师",
+  "anbu": "暗部",
+  "swordsmen": "忍刀七人众",
+  "byakugan": "白眼",
+  "sharingan": "写轮眼",
+  "jinchuriki": "人柱力",
+  "s_squad": "S级小队任务",
+  "master_disciple": "师徒任务",
+  "personal_training": "单人任务",
+  "bond_task": "羁绊任务",
+  "squad_a": "小队任务A级(协助盟友/雷之国护送)",
+  "squad_c": "小队任务C级(巡查)",
+  "squad_a2": "小队任务A级(雷之国护送)",
+  "squad_b": "小队任务B级(捕捉海盗/消灭山贼)",
+  "squad_b2": "小队任务B级(消灭山贼)",
+  "master_disciple_720": "师徒任务",
+  "personal_training_720": "单人任务",
+  "bond_task_720": "羁绊任务"
+}

@@ -1,0 +1,199 @@
+scenes:
+  main_city:
+    required: []
+    required_any:
+    - 忍者
+    - 天赋
+    - 装备
+    - 通灵
+    - 秘卷
+    - 装扮
+    - 任务集会所
+    - 小队突袭
+    - 丰饶之间
+    - 决斗场
+    - 忍者挑战
+    - 排行榜
+    - 忍界指引
+    required_any_min: 2
+    optional:
+    - 活动
+    - 招募
+    - 商城
+    - 奖励
+    - 组织
+    - 冒险
+    - 积分赛
+    - 忍法帖
+    forbidden:
+    - 每日任务
+    - 便捷扫荡
+    - 今日可收益次数
+    - 获得奖励
+    - 故事简介
+    - 加入时间
+    - 全天活动
+    - 职位
+  daily_panel:
+    required:
+    - 每日任务
+    - 活跃度
+    optional:
+    - 立刻前往
+    - 奖励中心
+    - 日历
+    - 周活跃
+  org_pray:
+    required:
+    - 今日祈福
+    forbidden:
+    - 祈福增加组织经验
+    optional:
+    - 剩余次数
+    - 本周密令
+    - 祈福日志
+    - 超影免费
+    - 焚香祈福
+    - 纳贡祈福
+    - 虔诚祈福
+  org_wish:
+    required:
+    - 祈愿绘马
+    optional:
+    - 本周可赠碎片
+    - 每周奖励
+    - 绘制
+  org_territory:
+    required:
+    - 组织详情
+    optional:
+    - 要塞争夺战
+    - 祈愿
+    - 考核
+    - 组织合并
+    - 组织祈福
+  org_member:
+    required:
+    - 加入时间
+    - 在线状态
+    optional:
+    - 成员
+    - 职位
+    - 申请
+    - 踢出
+  sweep_dialog:
+    required:
+    - 便捷扫荡
+    - 扫荡
+    - 一键全选
+    forbidden:
+    - 体力不足
+    - 剩余次数
+    optional:
+    - 一键全选
+    - 勾选上次扫荡副本
+    - 调整阵容
+    - 等级筛选
+  stamina_short:
+    required:
+    - 体力不足
+    optional:
+    - 购买体力
+    - 确定
+    - 取消
+  adventure_page:
+    required:
+    - 章节奖励
+    optional:
+    - 精英副本
+    - 修罗副本
+    - 可返回
+    - 显示详情
+    - 自来也豪杰
+    forbidden:
+    - 剩余次数
+  squad_raid:
+    required:
+    - 今日可收益次数
+    optional:
+    - 小队突袭
+    - 匹配
+    - 扫荡
+    - 调整阵容
+    - 组织助战
+  recruit:
+    required:
+    - 高级招募
+    optional:
+    - 普通招募
+    - 高级招募
+    - 限定招募
+    - 免费
+  battle_settle:
+    required:
+    - 获得奖励
+    optional:
+    - 经验
+    - 声望
+    - 铜币
+    - 点击任意位置
+    - 离线修行
+  elite_stage_list:
+    required:
+    - 剩余次数
+    - 便捷扫荡
+    optional:
+    - 推荐战力
+    - 概率获得
+    - 每次出战消耗
+  org_play:
+    required:
+    - 全天活动
+    optional:
+    - 祈福增加组织经验
+    - 要塞争夺战
+    - 考核
+    - 祈愿
+    - 组织合并
+  adventure_chapter:
+    required:
+    - 故事简介
+    optional:
+    - 挑战副本
+    - 忍界大战
+    - 佩恩入侵
+    - 级
+  org_home:
+    required:
+    - 成员
+    - 宣言
+    optional:
+    - 首领
+    - 在线成员
+    - 学员
+    - 等级
+    - 排名
+  survival:
+    required:
+    - 生存挑战
+    optional:
+    - 悠行之缘
+    - 可返回
+  plenty_between:
+    required:
+    - 丰饶
+    optional:
+    - 次数
+    - 挑战
+    - 一键完成
+  org_list:
+    required_any:
+    - 组织列表
+    - 组织名
+    - 战力要求
+    required_any_min: 2
+    optional:
+    - 等级
+    - 成员
+    - 学员
+    - 近期功勋

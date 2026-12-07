@@ -1,0 +1,26 @@
+
+channel:
+  kind: minitouch
+  cmd: /data/local/tmp/minitouch -i
+  protocol: "d id x y p / m id x y p / u id / c"
+  coords: device_px
+
+stick:
+  base_logical: [213, 539]
+  pull_logical: 67
+
+control:
+  dir_sign: {right: +1, left: -1}
+  speed_px_s: 180
+  min_push_s: 0.3
+  max_push_s: 1.2
+  tol_default: 60
+
+practice_arena:
+  movable_band_x: [300, 412]
+  note: 练习场只能验证方向与量级，不能验证精度
+
+evidence:
+  adb_swipe_1.0s: 52
+  sendevent_1.5s: 0
+  minitouch_1.0s: 250

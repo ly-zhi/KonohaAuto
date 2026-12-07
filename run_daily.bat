@@ -4,10 +4,31 @@ set "PYTHONUTF8=1"
 cd /d "%~dp0"
 title 火影日常自动脚本
 
-if exist ".venv\Scripts\python.exe" (
-    set "PY=.venv\Scripts\python.exe"
-) else (
-    set "PY=python"
+set "PY="
+if exist "runtime\python.exe" set "PY=runtime\python.exe"
+if not defined PY if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"
+if not defined PY if exist "..\.venv\Scripts\python.exe" set "PY=..\.venv\Scripts\python.exe"
+if not defined PY if exist "..\..\.venv\Scripts\python.exe" set "PY=..\..\.venv\Scripts\python.exe"
+if not defined PY (
+    where python >nul 2>nul
+    if not errorlevel 1 set "PY=python"
+)
+if defined PY (
+    "%PY%" -c "import cv2, yaml, numpy" >nul 2>nul
+    if errorlevel 1 set "PY="
+)
+if not defined PY (
+    echo.
+    echo [错误] 未找到可用的 Python 运行环境，或环境缺少 cv2 / numpy / PyYAML。
+    echo.
+    echo   任选一种方式修复：
+    echo   1. 把本文件夹放回工程目录内，程序会自动向上查找 .venv
+    echo   2. 在本目录执行：python -m venv .venv
+    echo      然后执行：.venv\Scripts\python.exe -m pip install -r requirements.txt
+    echo   3. 改用自带运行时的便携版
+    echo.
+    pause
+    exit /b 1
 )
 
 :menu

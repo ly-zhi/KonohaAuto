@@ -1,0 +1,1083 @@
+{
+  "pages": {
+    "adventure": {
+      "anchors": [
+        {
+          "tpl": "adventure/anchor_212_20.png",
+          "search": [
+            172,
+            0,
+            316,
+            124
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "adventure/anchor_20_20.png",
+          "search": [
+            0,
+            0,
+            124,
+            124
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "adventure/anchor_596_20.png",
+          "search": [
+            556,
+            0,
+            700,
+            124
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "sweep_dlg": {
+      "anchors": [
+        {
+          "tpl": "sweep_dlg/anchor_596_296.png",
+          "search": [
+            556,
+            256,
+            700,
+            400
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "sweep_dlg/anchor_212_296.png",
+          "search": [
+            172,
+            256,
+            316,
+            400
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "sweep_dlg/anchor_212_168.png",
+          "search": [
+            172,
+            128,
+            316,
+            272
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "main_city_b": {
+      "anchors": [
+        {
+          "tpl": "main_city_b/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_b/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_b/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "main_city_c": {
+      "anchors": [
+        {
+          "tpl": "main_city_c/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_c/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_c/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "main_city_d": {
+      "anchors": [
+        {
+          "tpl": "main_city_d/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_d/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_d/anchor_852_10.png",
+          "search": [
+            812,
+            0,
+            956,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "main_city_e": {
+      "anchors": [
+        {
+          "tpl": "main_city_e/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_e/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_e/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "adventure_page": {
+      "anchors": [
+        {
+          "tpl": "adventure_page/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "adventure_page/anchor_20_10.png",
+          "search": [
+            0,
+            0,
+            124,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "adventure_page/anchor_1172_10.png",
+          "search": [
+            1132,
+            0,
+            1276,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "elite_stage_list": {
+      "anchors": [
+        {
+          "tpl": "elite_stage_list/anchor_84_10.png",
+          "search": [
+            44,
+            0,
+            188,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "elite_stage_list/anchor_276_10.png",
+          "search": [
+            236,
+            0,
+            380,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "elite_stage_list/anchor_1172_10.png",
+          "search": [
+            1132,
+            0,
+            1276,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "battle_settle": {
+      "anchors": [
+        {
+          "tpl": "battle_settle/anchor_468_10.png",
+          "search": [
+            428,
+            0,
+            572,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "battle_settle/anchor_980_10.png",
+          "search": [
+            940,
+            0,
+            1084,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "battle_settle/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "sweep_dialog": {
+      "anchors": [
+        {
+          "tpl": "sweep_dialog/anchor_404_10.png",
+          "search": [
+            364,
+            0,
+            508,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "sweep_dialog/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "sweep_dialog/anchor_596_10.png",
+          "search": [
+            556,
+            0,
+            700,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {
+        "el_2949": {
+          "tpl": "sweep_dialog/el_2949.png",
+          "text": "便捷扫荡",
+          "search": [
+            645,
+            605,
+            882,
+            720
+          ],
+          "thr": 0.8
+        },
+        "el_61102": {
+          "tpl": "sweep_dialog/el_61102.png",
+          "text": "扫荡",
+          "search": [
+            785,
+            609,
+            971,
+            720
+          ],
+          "thr": 0.8
+        },
+        "el_10510": {
+          "tpl": "sweep_dialog/el_10510.png",
+          "text": "勾选上次扫荡副本",
+          "search": [
+            686,
+            519,
+            1004,
+            680
+          ],
+          "thr": 0.8
+        }
+      }
+    },
+    "org_pray_normal": {
+      "anchors": [
+        {
+          "tpl": "org_pray_normal/anchor_84_10.png",
+          "search": [
+            44,
+            0,
+            188,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_pray_normal/anchor_340_10.png",
+          "search": [
+            300,
+            0,
+            444,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_pray_normal/anchor_1172_10.png",
+          "search": [
+            1132,
+            0,
+            1276,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "main_city": {
+      "anchors": [
+        {
+          "tpl": "main_city_b/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_b/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_b/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_c/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_c/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_c/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_d/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_d/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_d/anchor_852_10.png",
+          "search": [
+            812,
+            0,
+            956,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_e/anchor_212_10.png",
+          "search": [
+            172,
+            0,
+            316,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_e/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "main_city_e/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {
+        "el_org": {
+          "tpl": "main_city/el_org.png",
+          "search": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "thr": 0.55
+        }
+      }
+    },
+    "squad_raid": {
+      "anchors": [
+        {
+          "tpl": "squad_raid/anchor_404_10.png",
+          "search": [
+            364,
+            0,
+            508,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "squad_raid/anchor_148_10.png",
+          "search": [
+            108,
+            0,
+            252,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "squad_raid/anchor_1172_10.png",
+          "search": [
+            1132,
+            0,
+            1276,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "live_city": {
+      "anchors": [],
+      "elements": {
+        "el_org": {
+          "tpl": "live_city/el_org.png",
+          "search": [
+            0,
+            0,
+            1280,
+            720
+          ],
+          "thr": 0.6
+        }
+      }
+    },
+    "org_home": {
+      "anchors": [
+        {
+          "tpl": "org_home/anchor_148_10.png",
+          "search": [
+            108,
+            0,
+            252,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_home/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_home/anchor_468_10.png",
+          "search": [
+            428,
+            0,
+            572,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "org_banren": {
+      "anchors": [
+        {
+          "tpl": "org_banren/anchor_148_10.png",
+          "search": [
+            108,
+            0,
+            252,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_banren/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_banren/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "org_wish": {
+      "anchors": [
+        {
+          "tpl": "org_wish/anchor_468_10.png",
+          "search": [
+            428,
+            0,
+            572,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_wish/anchor_276_10.png",
+          "search": [
+            236,
+            0,
+            380,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_wish/anchor_1172_10.png",
+          "search": [
+            1132,
+            0,
+            1276,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "org_pray": {
+      "anchors": [
+        {
+          "tpl": "org_pray/anchor_148_10.png",
+          "search": [
+            108,
+            0,
+            252,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_pray/anchor_660_10.png",
+          "search": [
+            620,
+            0,
+            764,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "org_pray/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "stamina_short": {
+      "anchors": [
+        {
+          "tpl": "stamina_short/anchor_596_342.png",
+          "search": [
+            556,
+            302,
+            700,
+            446
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "stamina_short/anchor_596_214.png",
+          "search": [
+            556,
+            174,
+            700,
+            318
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "stamina_short/anchor_340_470.png",
+          "search": [
+            300,
+            430,
+            444,
+            574
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    },
+    "survival": {
+      "anchors": [
+        {
+          "tpl": "survival/anchor_1108_10.png",
+          "search": [
+            1068,
+            0,
+            1212,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "survival/anchor_724_10.png",
+          "search": [
+            684,
+            0,
+            828,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "tpl": "survival/anchor_84_10.png",
+          "search": [
+            44,
+            0,
+            188,
+            114
+          ],
+          "thr": 0.92,
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "elements": {}
+    }
+  }
+}
