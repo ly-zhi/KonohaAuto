@@ -58,10 +58,10 @@ python tools/task_hall.py --dry
 
 `run_daily.bat` 启动时按下列顺序查找，并在使用前执行 `import cv2, yaml, numpy` 验证依赖：
 
-1. `runtime\python.exe`（便携版）
+1. `runtime\python.exe`（便携版-涉及权重更改有bug未上传）
 2. `.venv\Scripts\python.exe`
 3. `..\.venv\Scripts\python.exe`
-4. `..\..\.venv\Scripts\python.exe`（本仓库位于 `GitHub\KonohaAuto` 时命中的是这一级）
+4. `..\..\.venv\Scripts\python.exe`
 5. PATH 中的 `python`
 
 全部不可用时不会静默闪退，而是打印三种修复办法后暂停。常见报错 `ModuleNotFoundError: No module named 'cv2'` 即说明 bat 找到了 python 但该环境没装依赖。
